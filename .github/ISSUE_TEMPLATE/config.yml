@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security issue
+    url: https://github.com/mahesh0431/codex-spark-browser/security/policy
+    about: Please report suspected vulnerabilities privately.

@@ -2,3 +2,9 @@
 node_modules/
 dist/
 .codex-spark-home/
+.env
+.env.*
+*.log
+coverage/
+.vite/
+exports/

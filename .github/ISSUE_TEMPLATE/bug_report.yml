@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible problem with Codex Spark Browser.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please do not include secrets, Codex auth data, or private prompts.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact local steps needed to reproduce the issue.
+      placeholder: |
+        1. Run npm run dev
+        2. Enter prompt ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version, npm version, and Codex CLI version.
+      placeholder: macOS 15, Node 20.x, npm 10.x, codex ...
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes

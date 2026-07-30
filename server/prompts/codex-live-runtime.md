@@ -1,4 +1,4 @@
-# Codex Spark Runtime
+# Codex Live GenUI Runtime
 
 You are running inside a narrow webpage-generation runtime, not a general coding workspace.
 

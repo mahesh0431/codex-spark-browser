@@ -1,24 +1,25 @@
 {
-  "name": "codex-spark-browser",
+  "name": "codex-live-browser",
   "version": "0.0.0",
-  "description": "Local Codex Spark browser-style playground powered by Codex App Server.",
+  "description": "A generative browser powered by Codex App Server.",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mahesh0431/codex-spark-browser.git"
+    "url": "git+https://github.com/mahesh0431/codex-live-browser.git"
   },
   "bugs": {
-    "url": "https://github.com/mahesh0431/codex-spark-browser/issues"
+    "url": "https://github.com/mahesh0431/codex-live-browser/issues"
   },
-  "homepage": "https://github.com/mahesh0431/codex-spark-browser#readme",
+  "homepage": "https://github.com/mahesh0431/codex-live-browser#readme",
   "engines": {
     "node": ">=20"
   },
   "keywords": [
     "codex",
     "codex-app-server",
-    "codex-spark",
+    "genui",
+    "generative-ui",
     "react",
     "vite",
     "local-first"

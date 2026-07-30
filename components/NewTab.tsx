@@ -29,14 +29,14 @@ export const NewTab: React.FC<NewTabProps> = ({ onCreatePage }) => {
 
   const handleHowItWorks = () => {
     onCreatePage(
-      `A docs page for "Codex Spark Browser" — a demo powered by gpt-5.3-codex-spark through Codex App Server.` +
-      `The Codex Spark Browser demo works by sending the user's description to a local Codex App Server bridge, and Codex generates a complete HTML page in real-time using streaming.` +
-      `The page is rendered live in an iframe as tokens arrive. Links within the page trigger new prompts to Codex, so users can navigate an entirely AI-generated web. ` +
-      `Introduce Codex Spark Browser in the docs, how every page is generated in realtime by gpt-5.3-codex-spark, how each click becomes a new prompt, generated based on the previous page. ` +
-      `All pages are generated from scratch using a prompt, including this one. State that this is enabled by the speed and coding capabilities of Codex Spark Browser.` +
-      `Add that this is an experiment only, Codex can make mistakes, results may vary. Don't make claims about 'worlds first' or 'groundbreaking'.` +
-      `Empasize that every page (*including this one*!) is generated from scratch. Generations use the previous page only, there is no state apart from the previous page.` +
-      `Add a call to action of 'See Examples' which takes the user to a page with examples of things Codex can generate.`
+      `Create a polished product page for "Codex Live Browser", a generative browser powered by Codex App Server. ` +
+      `Present it as a new kind of browser: instead of retrieving a prebuilt website, the user describes what they want to explore and Codex creates a complete interactive page live. ` +
+      `Show how users genuinely browse through generated tabs, links, forms, actions, back and forward navigation, and evolving pages. ` +
+      `Mention Codex App Server as the local generative engine, but keep the focus on the browser experience rather than teaching the underlying protocol. ` +
+      `Clarify that this is generative browsing rather than verified live web retrieval unless search or data tools are added. ` +
+      `Mention that every page, including this documentation page, is generated from scratch. ` +
+      `State that this is an experiment, Codex can make mistakes, and results vary. Do not make "world's first" or "groundbreaking" claims. ` +
+      `Add a "See Examples" call to action that navigates to examples of GenUI experiences Codex can generate.`
     );
   };
 
@@ -54,8 +54,8 @@ export const NewTab: React.FC<NewTabProps> = ({ onCreatePage }) => {
       <div className="newtab-content">
         {/* Branding — visible only on mobile (CSS-controlled) */}
         <div className="newtab-branding">
-          <h1 className="newtab-brand-title">Codex Spark Browser</h1>
-          <p className="newtab-brand-subtitle">Imagine any website, generated in real-time by gpt-5.3-codex-spark</p>
+          <h1 className="newtab-brand-title">Codex Live Browser</h1>
+          <p className="newtab-brand-subtitle">Browse anything. Codex generates the interface live.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="newtab-form">
@@ -65,8 +65,8 @@ export const NewTab: React.FC<NewTabProps> = ({ onCreatePage }) => {
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               className="newtab-input"
-              placeholder="Imagine any website..."
-              aria-label="Describe a website to generate"
+              placeholder="Describe any interface or topic..."
+              aria-label="Describe a GenUI experience to generate"
               autoFocus
             />
             <button type="submit" className="newtab-submit" aria-label="Submit">

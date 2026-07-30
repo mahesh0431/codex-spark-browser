@@ -1,14 +1,14 @@
 # Contributing
 
-Thanks for helping improve Codex Spark Browser.
+Thanks for helping improve Codex Live Browser.
 
-This is an early-stage local Codex App Server experiment. Small, focused changes are preferred.
+This is an early-stage generative browser powered by Codex App Server. Small, focused changes are preferred.
 
 ## Good Contributions
 
 - Fix setup or documentation gaps.
 - Improve local error handling.
-- Add examples that demonstrate useful browser-style Codex workflows.
+- Add examples that demonstrate useful App Server and GenUI workflows.
 - Improve accessibility and keyboard behavior.
 - Add small tests or smoke checks around request handling.
 

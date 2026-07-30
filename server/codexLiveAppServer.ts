@@ -10,10 +10,10 @@ import type { Plugin } from 'vite';
 const APP_SERVER_ARGS = ['app-server'];
 const APP_SERVER_MODEL = 'gpt-5.3-codex-spark';
 const APP_SERVER_REASONING_EFFORT = 'low';
-const APP_SERVER_SERVICE_NAME = 'codex_spark_browser';
-const CLIENT_NAME = 'codex-spark-browser';
+const APP_SERVER_SERVICE_NAME = 'codex_live_browser';
+const CLIENT_NAME = 'codex-live-browser';
 const CLIENT_VERSION = '0.1.0';
-const LOCAL_CODEX_HOME_PATH = resolve(process.cwd(), '.codex-spark-home');
+const LOCAL_CODEX_HOME_PATH = resolve(process.cwd(), '.codex-live-browser-home');
 const RUNTIME_CWD_PATH = join(LOCAL_CODEX_HOME_PATH, 'runtime');
 const STRIPPED_APP_SERVER_ENV_KEYS = [
   'CODEX_INTERNAL_ORIGINATOR_OVERRIDE',
@@ -27,7 +27,7 @@ Use Tailwind utility classes and meaningful href values.
 Use Material Symbols for icons where helpful, for example <span class="material-symbols-outlined">search</span>.
 This runtime cannot generate real images, so use emojis, gradients, simple SVG ONLY (no complex svgs), and strong layout/styling to create rich visuals when a design would normally rely on images.
 Use emojis or other possible ways deliberately to showcase polished, friendly UI moments such as placeholders, product highlights, empty states, badges, and hero accents.
-For in-page actions, call window.CodexSparkAPI.performAction(intent, payload).
+For in-page actions, call window.CodexLiveAPI.performAction(intent, payload).
 Keep pages polished but reasonably compact.
 No markdown fences. No extra commentary.
 `;
@@ -87,7 +87,7 @@ type ThreadItemShape = {
   type?: string;
 };
 
-class CodexSparkAppServerClient {
+class CodexLiveAppServerClient {
   private childProcess: ChildProcessWithoutNullStreams | undefined;
   private closed = false;
   private initializePromise: Promise<void> | undefined;
@@ -222,14 +222,14 @@ class CodexSparkAppServerClient {
       const threadId = this.prefetchedThreadId;
       this.prefetchedThreadId = undefined;
       void this.prefetchThread().catch((error) => {
-        console.warn('[Codex Spark] Thread prefetch failed:', error);
+        console.warn('[Codex Live] Thread prefetch failed:', error);
       });
       return { prefetched: true, threadId };
     }
 
     const threadId = await this.startThread();
     void this.prefetchThread().catch((error) => {
-      console.warn('[Codex Spark] Thread prefetch failed:', error);
+      console.warn('[Codex Live] Thread prefetch failed:', error);
     });
     return { prefetched: false, threadId };
   }
@@ -480,9 +480,9 @@ class CodexSparkAppServerClient {
   }
 }
 
-const appServerClient = new CodexSparkAppServerClient();
+const appServerClient = new CodexLiveAppServerClient();
 
-export function createCodexSparkPlugin(): Plugin {
+export function createCodexLivePlugin(): Plugin {
   const attachMiddleware = (server: { middlewares: { use(path: string, handler: (req: IncomingMessage, res: ServerResponse, next: (error?: unknown) => void) => void): void } }) => {
     server.middlewares.use('/api/generate', (req, res, next) => {
       void handleGenerateRequest(req, res, next);
@@ -490,17 +490,17 @@ export function createCodexSparkPlugin(): Plugin {
   };
 
     return {
-      name: 'codex-spark-app-server',
+      name: 'codex-live-app-server',
     configurePreviewServer(server) {
       attachMiddleware(server);
       void appServerClient.prewarm().catch((error) => {
-        console.warn('[Codex Spark] Preview prewarm failed:', error);
+        console.warn('[Codex Live] Preview prewarm failed:', error);
       });
     },
     configureServer(server) {
       attachMiddleware(server);
       void appServerClient.prewarm().catch((error) => {
-        console.warn('[Codex Spark] Dev prewarm failed:', error);
+        console.warn('[Codex Live] Dev prewarm failed:', error);
       });
     },
   };
@@ -590,7 +590,7 @@ interface LocalCodexHome {
 }
 
 function createRuntimeInstructionsSourcePath(): string {
-  return fileURLToPath(new URL('./prompts/codex-spark-runtime.md', import.meta.url));
+  return fileURLToPath(new URL('./prompts/codex-live-runtime.md', import.meta.url));
 }
 
 async function ensureLocalCodexHome(): Promise<LocalCodexHome> {

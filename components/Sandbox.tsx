@@ -17,7 +17,7 @@ const SHELL_HTML = `<!DOCTYPE html>
     <meta http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src 'none'; frame-src 'none';">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script id="codex-spark-api">
+    <script id="codex-live-api">
       // Capture current form field state
       function getFormState() {
         const fields = [];
@@ -42,7 +42,7 @@ const SHELL_HTML = `<!DOCTYPE html>
         return fields;
       }
 
-      const CodexSparkAPI = {
+      const CodexLiveAPI = {
         navigate: (url, text) => {
           const formState = getFormState();
           window.parent.postMessage({ type: 'NAVIGATE', url, text, formState }, '*');
@@ -52,7 +52,7 @@ const SHELL_HTML = `<!DOCTYPE html>
           window.parent.postMessage({ type: 'ACTION', intent, payload, formState }, '*');
         }
       };
-      window.CodexSparkAPI = CodexSparkAPI;
+      window.CodexLiveAPI = CodexLiveAPI;
 
       // Disable autocomplete on all form fields
       function disableAutocomplete(root) {
@@ -74,7 +74,7 @@ const SHELL_HTML = `<!DOCTYPE html>
           e.preventDefault();
           const href = link.getAttribute('href') || '';
           const text = link.innerText || href;
-          CodexSparkAPI.navigate(href, text);
+          CodexLiveAPI.navigate(href, text);
         }
       });
 
@@ -101,12 +101,12 @@ const SHELL_HTML = `<!DOCTYPE html>
           document.documentElement.style.colorScheme = e.data.colorScheme || 'light';
 
           // Inject font links from the allowed web-font provider
-          document.head.querySelectorAll('link[data-codex-spark-font]').forEach(el => el.remove());
+          document.head.querySelectorAll('link[data-codex-live-font]').forEach(el => el.remove());
           (e.data.linkTags || []).forEach(href => {
             const link = document.createElement('link');
             link.rel = 'stylesheet';
             link.href = href;
-            link.setAttribute('data-codex-spark-font', 'true');
+            link.setAttribute('data-codex-live-font', 'true');
             document.head.appendChild(link);
           });
 

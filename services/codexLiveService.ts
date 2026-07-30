@@ -32,7 +32,7 @@ export async function* streamPageGeneration(
 
     if (!response.ok || !response.body) {
       const errorText = await response.text().catch(() => '');
-      throw new Error(errorText || `Codex Spark request failed with status ${response.status}.`);
+      throw new Error(errorText || `Codex Live generation request failed with status ${response.status}.`);
     }
 
     const reader = response.body.getReader();
@@ -59,7 +59,7 @@ export async function* streamPageGeneration(
         }
 
         if (chunk.type === 'error') {
-          throw new Error(chunk.message || 'Codex Spark generation failed.');
+          throw new Error(chunk.message || 'Codex Live generation failed.');
         }
 
         if (chunk.type === 'chunk' && typeof chunk.value === 'string') {
@@ -73,7 +73,7 @@ export async function* streamPageGeneration(
     const finalChunk = parseStreamEvent(buffer);
 
     if (finalChunk?.type === 'error') {
-      throw new Error(finalChunk.message || 'Codex Spark generation failed.');
+      throw new Error(finalChunk.message || 'Codex Live generation failed.');
     }
 
     if (finalChunk?.type === 'chunk' && typeof finalChunk.value === 'string') {
@@ -90,8 +90,8 @@ export async function* streamPageGeneration(
       throw error;
     }
 
-    const message = error instanceof Error ? error.message : 'Unknown Codex Spark error.';
-    console.error('Codex Spark Stream Error:', error);
+    const message = error instanceof Error ? error.message : 'Unknown Codex Live generation error.';
+    console.error('Codex Live stream error:', error);
     yield `<div class="p-8 text-red-600"><h1>Generation Error</h1><p>${escapeHtml(message)}</p></div>`;
   }
 }

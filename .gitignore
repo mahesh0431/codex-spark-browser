@@ -2,6 +2,7 @@
 node_modules/
 dist/
 .codex-spark-home/
+.codex-live-browser-home/
 .env
 .env.*
 *.log

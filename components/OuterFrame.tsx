@@ -105,9 +105,9 @@ export const OuterFrame: React.FC<OuterFrameProps> = ({
       <div className="main-container">
         {/* Header — same width as browser */}
         <div className="outer-header">
-          <h1 className="outer-title">Codex Spark Browser</h1>
+          <h1 className="outer-title">Codex Live Browser</h1>
           <div className="outer-caption-row">
-            <p className="outer-caption">Imagine any website, generated in real-time by gpt-5.3-codex-spark</p>
+            <p className="outer-caption">Browse anything. Codex generates the interface live.</p>
             {tokenCount && (
               <span className="token-display" aria-live="polite" aria-atomic="true">
                 <span className={phaseClass}>
@@ -130,7 +130,7 @@ export const OuterFrame: React.FC<OuterFrameProps> = ({
           {children}
         </div>
       </div>
-      <div className="footer">Powered by Codex Spark Browser</div>
+      <div className="footer">Powered locally by Codex App Server</div>
     </div>
   );
 };

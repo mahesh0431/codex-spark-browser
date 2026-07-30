@@ -3,7 +3,7 @@ import { OuterFrame } from './components/OuterFrame';
 import { BrowserShell } from './components/BrowserShell';
 import { Sandbox } from './components/Sandbox';
 import { NewTab } from './components/NewTab';
-import { streamPageGeneration } from './services/codexSparkService';
+import { streamPageGeneration } from './services/codexLiveService';
 import { Page, Breadcrumb, TokenCount, FormFieldState, Tab, createTab } from './types';
 import { siteNameFromPrompt, parsePageFromHref, extractTitleFromHtml } from './utils/urlHelpers';
 
@@ -45,7 +45,7 @@ const App: React.FC = () => {
     updateTab(tabIndex, tab => ({
       ...tab,
       loading: true,
-      loadingMessage: 'Streaming website from Codex Spark',
+      loadingMessage: 'Streaming GenUI from Codex App Server',
       generatedContent: '',
       tokenCount: null,
       breadcrumb: { sitename: fallbackBreadcrumb.sitename, page: '' },
@@ -91,7 +91,7 @@ const App: React.FC = () => {
         updateTab(tabIndex, tab => ({
           ...tab,
           generatedContent: currentFullHtml,
-          loadingMessage: 'Streaming website from Codex Spark',
+          loadingMessage: 'Streaming GenUI from Codex App Server',
           ...(extractedBreadcrumb ? { breadcrumb: extractedBreadcrumb } : {}),
         }));
       }

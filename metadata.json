@@ -1,5 +1,5 @@
 {
-  "name": "Codex Spark Browser",
-  "description": "Imagine any website, generated in real-time by Codex Spark Browser",
+  "name": "Codex Live Browser",
+  "description": "Browse generated, interactive experiences powered by Codex App Server",
   "requestFramePermissions": []
 }
